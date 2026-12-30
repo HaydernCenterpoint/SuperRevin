@@ -4,7 +4,9 @@ Run coding agents from one desktop workspace. Start with a draft, hand off a tas
 
 **[Download for Windows x64](https://github.com/HaydernCenterpoint/SuperRevin/releases/latest/download/SuperRevinSetup.exe)** &nbsp; / &nbsp; [Windows ARM64, macOS and Linux](https://github.com/HaydernCenterpoint/SuperRevin/releases/latest) &nbsp; / &nbsp; [Handbook](GUIDE.md) &nbsp; / &nbsp; [Build from source](GUIDE.md#install)
 
-![SuperRevin 0.2.10 feature tour cover](assets/readme/tour.webp)
+[![SuperRevin 0.2.10 feature tour cover](assets/readme/tour.webp)](https://github.com/HaydernCenterpoint/SuperRevin/releases/download/v0.2.10/SuperRevin-demo.mp4)
+
+[Watch the 57-second feature tour (1080p MP4)](https://github.com/HaydernCenterpoint/SuperRevin/releases/download/v0.2.10/SuperRevin-demo.mp4)
 
 This is the independent edition of [Revin](https://github.com/HaydernCenterpoint/Revin). It has its own app profile, installers and Windows update feed. Both editions ship the same agent features in 0.2.10.
 

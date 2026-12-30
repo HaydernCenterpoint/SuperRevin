@@ -8,10 +8,8 @@ use std::{
     sync::mpsc::{self, Receiver, Sender},
 };
 
-// SuperRevin is distributed separately. Never offer the public installer in this build.
-const TEAM_BUILD: bool = true;
-const LATEST: &str = "https://api.github.com/repos/HaydernCenterpoint/Revin/releases/latest";
-pub const PAGE: &str = "https://github.com/HaydernCenterpoint/Revin/releases/latest";
+const LATEST: &str = "https://api.github.com/repos/HaydernCenterpoint/SuperRevin/releases/latest";
+pub const PAGE: &str = "https://github.com/HaydernCenterpoint/SuperRevin/releases/latest";
 const ASSET: &str = if cfg!(target_arch = "aarch64") { "SuperRevinSetup-arm64.exe" } else { "SuperRevinSetup.exe" };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -175,7 +173,6 @@ fn download(release: &Release, dir: &Path, report: impl Fn(f32)) -> Result<PathB
 
 impl App {
     pub(super) fn check_updates(&mut self) {
-        if TEAM_BUILD { return; }
         let updates = &mut self.updates;
         if updates.checking || updates.progress.is_some() {
             return;
@@ -267,20 +264,16 @@ impl App {
     }
 
     pub(super) fn update_settings(&mut self, ui: &mut Ui) {
-        if TEAM_BUILD {
-            ui.label("SuperRevin updates are distributed by your team. Public Revin updates are disabled.");
-            return;
-        }
         let status = if self.updates.checking {
             "Checking for updates".into()
         } else if !self.updates.error.is_empty() {
             self.updates.error.clone()
         } else if let Some(release) = &self.updates.available {
-            format!("Revin {} is available.", release.version)
+            format!("SuperRevin {} is available.", release.version)
         } else if self.updates.checked {
-            "Revin is up to date.".into()
+            "SuperRevin is up to date.".into()
         } else {
-            "Updates come from the Revin releases on GitHub.".into()
+            "Updates come from the SuperRevin releases on GitHub.".into()
         };
         ui.label(RichText::new(status).size(13.).color(theme::fg2()));
         ui.add_space(6.);
@@ -293,7 +286,7 @@ impl App {
         });
         ui.add_space(6.);
         let mut auto = self.prefs.desktop.auto_update;
-        if ui.checkbox(&mut auto, "Check when Revin starts").changed() {
+        if ui.checkbox(&mut auto, "Check when SuperRevin starts").changed() {
             self.prefs.desktop.auto_update = auto;
             self.save_prefs();
         }

@@ -21,7 +21,7 @@ const MAX_FRAME: usize = 256 * 1024;
 /// Revin's own application on Discord. The ID is public: Discord shows it to everyone.
 const REVIN: &str = "1414504150275719218";
 /// The pictures come from the repository, so nobody has to upload them.
-const PICTURES: &str = "https://raw.githubusercontent.com/HaydernCenterpoint/Revin/main/assets/discord";
+const PICTURES: &str = "https://raw.githubusercontent.com/HaydernCenterpoint/SuperRevin/main/assets/discord";
 /// Discord keeps a picture for as long as its link stays the same. Raise this when a picture changes.
 const PICTURES_VERSION: u32 = 2;
 const HELP: &str = "https://discord.com/developers/applications";

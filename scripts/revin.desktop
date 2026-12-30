@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Revin
+Name=SuperRevin
 Comment=Desktop app for coding agents
-Exec=revin
-Icon=revin
+Exec=superrevin
+Icon=superrevin
 Terminal=false
 Categories=Development;

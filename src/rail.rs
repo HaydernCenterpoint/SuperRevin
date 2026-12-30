@@ -213,7 +213,7 @@ impl App {
                 (Icon::Chat, "Devin support", ""),
                 (Icon::BookOpen, "Devin documentation", ""),
                 (Icon::Settings, "Keyboard shortcuts", "?"),
-                (Icon::Clock, "What's new in Revin", ""),
+                (Icon::Clock, "What's new in SuperRevin", ""),
             ] {
                 if guest::on() && label.starts_with("Devin") {
                     continue;
@@ -229,7 +229,7 @@ impl App {
             Some("Devin support") => cloud::open_url("https://docs.devin.ai/support"),
             Some("Devin documentation") => cloud::open_url("https://docs.devin.ai"),
             Some("Keyboard shortcuts") => self.open_settings(SettingsTab::Shortcuts),
-            Some("What's new in Revin") => cloud::open_url("https://github.com/HaydernCenterpoint/Revin/releases"),
+            Some("What's new in SuperRevin") => cloud::open_url("https://github.com/HaydernCenterpoint/SuperRevin/releases"),
             _ => {}
         }
         let in_settings =

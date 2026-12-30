@@ -29,7 +29,7 @@ use tungstenite::{Message, stream::MaybeTlsStream};
 const FLAG: &str = "--discord";
 const API: &str = "https://discord.com/api/v10";
 const GATEWAY: &str = "wss://gateway.discord.gg";
-const AGENT: &str = concat!("DiscordBot (https://github.com/HaydernCenterpoint/Revin, ", env!("CARGO_PKG_VERSION"), ")");
+const AGENT: &str = concat!("DiscordBot (https://github.com/HaydernCenterpoint/SuperRevin, ", env!("CARGO_PKG_VERSION"), ")");
 /// Servers, their messages and direct messages. Discord gives the text of a message that names the
 /// bot without a special permission.
 const INTENTS: u32 = 1 | 1 << 9 | 1 << 12;

@@ -205,7 +205,7 @@ fn menu_row(ui: &mut Ui, icon: snapicon::Icon, label: &str, value: &str) -> bool
 pub(super) use settings_ui::section;
 
 pub const GET_DEVIN: &str = "https://devin.ai/download";
-const NEW_ISSUE: &str = "https://github.com/HaydernCenterpoint/Revin/issues/new";
+const NEW_ISSUE: &str = "https://github.com/HaydernCenterpoint/SuperRevin/issues/new";
 
 /// The report form, with only the version and the system filled in. Nothing is sent: the user
 /// writes the rest in the browser and decides there.

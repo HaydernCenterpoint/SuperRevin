@@ -85,45 +85,45 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force dist | Out-Null
           $suffix = if ('${{ matrix.file }}' -eq 'x64') { '' } else { '-${{ matrix.file }}' }
-          Copy-Item setup\RevinSetup.exe "dist\RevinSetup$suffix.exe"
-          Rename-Item setup\stage Revin
-          Compress-Archive setup\Revin "dist\Revin-Windows-${{ matrix.file }}.zip"
+          Copy-Item setup\SuperRevinSetup.exe "dist\SuperRevinSetup$suffix.exe"
+          Rename-Item setup\stage SuperRevin
+          Compress-Archive setup\SuperRevin "dist\SuperRevin-Windows-${{ matrix.file }}.zip"
 
       - name: Install on a clean Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $setup = Get-Item dist\RevinSetup*.exe
+          $setup = Get-Item dist\SuperRevinSetup*.exe
           Start-Process $setup -ArgumentList '--update'
-          $folder = Join-Path $env:LOCALAPPDATA 'Programs\Revin'
-          $app = Join-Path $folder 'Revin.exe'
-          for ($i = 0; $i -lt 60 -and -not (Get-Process Revin -ErrorAction SilentlyContinue | Where-Object Path -EQ $app); $i++) {
+          $folder = Join-Path $env:LOCALAPPDATA 'Programs\SuperRevin'
+          $app = Join-Path $folder 'SuperRevin.exe'
+          for ($i = 0; $i -lt 60 -and -not (Get-Process SuperRevin -ErrorAction SilentlyContinue | Where-Object Path -EQ $app); $i++) {
             Start-Sleep 1
           }
           Get-ChildItem $folder | Format-Table Name, Length
-          if ((Get-FileHash $app).Hash -ne (Get-FileHash setup\Revin\Revin.exe).Hash) { throw 'The installed program differs' }
+          if ((Get-FileHash $app).Hash -ne (Get-FileHash setup\SuperRevin\SuperRevin.exe).Hash) { throw 'The installed program differs' }
           Start-Sleep 5
-          $running = Get-Process Revin | Where-Object Path -EQ $app
-          if (-not $running) { throw 'Revin did not stay open' }
-          "Revin $((Get-Item $app).VersionInfo.FileVersion) is open"
+          $running = Get-Process SuperRevin | Where-Object Path -EQ $app
+          if (-not $running) { throw 'SuperRevin did not stay open' }
+          "SuperRevin $((Get-Item $app).VersionInfo.FileVersion) is open"
           $running | Stop-Process
 
       - name: Package macOS
         if: runner.os == 'macOS'
         run: |
-          sh scripts/macos-app.sh target/${{ matrix.target }}/release/revin dist Revin-macOS-${{ matrix.file }}
-          lipo -archs dist/Revin.app/Contents/MacOS/revin
+          sh scripts/macos-app.sh target/${{ matrix.target }}/release/revin dist SuperRevin-macOS-${{ matrix.file }}
+          lipo -archs dist/SuperRevin.app/Contents/MacOS/superrevin
 
       - name: Open on macOS
         if: runner.os == 'macOS' && !matrix.cross
         run: |
-          hdiutil attach dist/Revin-macOS-${{ matrix.file }}.dmg -mountpoint /tmp/revin-disk
-          cp -R /tmp/revin-disk/Revin.app /tmp/
-          open /tmp/Revin.app
+          hdiutil attach dist/SuperRevin-macOS-${{ matrix.file }}.dmg -mountpoint /tmp/revin-disk
+          cp -R /tmp/revin-disk/SuperRevin.app /tmp/
+          open /tmp/SuperRevin.app
           sleep 12
-          pgrep -x revin
+          pgrep -x superrevin
           screencapture -x dist/macos-window.png || true
-          pkill -x revin
+          pkill -x superrevin
           hdiutil detach /tmp/revin-disk
 
       - name: Package Linux
@@ -132,7 +132,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: revin-${{ runner.os }}-${{ matrix.file }}
+          name: superrevin-${{ runner.os }}-${{ matrix.file }}
           path: |
             dist/*.exe
             dist/*.zip

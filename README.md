@@ -1,13 +1,11 @@
 <div align="center">
-  <img src="./assets/readme-logo.png" width="96" alt="Revin logo">
+  <img src="./assets/readme-logo.png" width="96" alt="SuperRevin logo">
   <h1>SuperRevin</h1>
-  <p><strong>Windows team edition.</strong> Install SuperRevinSetup.exe from your team.
-  This branch keeps a separate local profile and does not install public Revin updates.
-  The upstream download links below are for public Revin only.</p>
+  <p><strong>Independent public edition.</strong> SuperRevin has its own local profile, installers and release channel. It can be installed alongside Revin.</p>
   <p>A fast, native desktop app for your coding agents.<br>
   Run Devin on your computer or in the cloud, or bring your own model.</p>
   <p>
-    <a href="https://github.com/HaydernCenterpoint/Revin/releases/latest"><img src="https://img.shields.io/badge/Download-Windows_·_macOS_·_Linux-5b8cff?style=for-the-badge" alt="Download for Windows, macOS and Linux"></a>
+    <a href="https://github.com/HaydernCenterpoint/SuperRevin/releases/latest"><img src="https://img.shields.io/badge/Download-Windows_·_macOS_·_Linux-5b8cff?style=for-the-badge" alt="Download for Windows, macOS and Linux"></a>
     <img src="https://img.shields.io/badge/Rust-native-f0803c?style=for-the-badge&logo=rust&logoColor=white" alt="Written in Rust">
     <img src="https://img.shields.io/badge/status-beta-8a63d2?style=for-the-badge" alt="Beta">
   </p>
@@ -21,18 +19,18 @@
 </div>
 
 <p align="center">
-  <img src="./assets/readme/home.webp" width="1000" alt="Revin's home screen in the Winter Night theme, with a snowy village and pixel otters on the prompt box">
+  <img src="./assets/readme/home.webp" width="1000" alt="SuperRevin's home screen in the Winter Night theme, with a snowy village and pixel otters on the prompt box">
 </p>
 
 <p align="center">
-  <a href="https://github.com/HaydernCenterpoint/Revin/releases/latest/download/Revin-demo.mp4"><img src="./assets/readme/demo.webp" width="640" alt="Watch the demo video"></a><br>
+  <a href="https://github.com/HaydernCenterpoint/SuperRevin/tree/main/assets/readme/demo.webp"><img src="./assets/readme/demo.webp" width="640" alt="Watch the demo video"></a><br>
   <sub>Watch the demo (60 seconds, with sound)</sub>
 </p>
 
 > [!NOTE]
-> Revin is an unofficial client. It is not made by or affiliated with Cognition, the makers of Devin.
+> SuperRevin is an unofficial client. It is not made by or affiliated with Cognition, the makers of Devin.
 
-## Why Revin
+## Why SuperRevin
 
 - **Light.** The window opens in about 0.3 seconds and the app uses about 120 to 155 MB of memory. Minimized, it uses close to no CPU.
 - **Everything in one window.** Chat, editor, terminal, browser, pull requests and bots.
@@ -101,10 +99,10 @@ An editor, a terminal, search, Git changes and a browser open beside the chat.
 | **Projects** | Start a session in any project with one click, or chat with no project at all. |
 | **Charts and diagrams** | `chart` blocks (Chart.js JSON) and Mermaid diagrams are drawn in the chat. |
 | **Pictures and videos** | Pictures and GIFs show in the chat. Videos and sound play next to it (in your system's viewer on Linux). |
-| **Use it from your phone** | Experimental. The Devin app on your phone can pass messages to Revin. See [below](#from-your-phone). |
+| **Use it from your phone** | Experimental. The Devin app on your phone can pass messages to SuperRevin. See [below](#from-your-phone). |
 | **Dictation** | Speak into an editable draft with on-device Whisper, including in a ChatGPT / Codex workspace without Devin. |
 | **Tray otter** | On Windows, an otter in the tray types while agents work and asks when one needs you. |
-| **Focus mode** | On Windows, games and fullscreen apps silence Revin until you return. Use **More > Focus mode** to switch it on manually. |
+| **Focus mode** | On Windows, games and fullscreen apps silence SuperRevin until you return. Use **More > Focus mode** to switch it on manually. |
 | **Less memory** | On Windows, sessions that are done go to sleep after 10 minutes and wake when you open them. |
 | **Duplicate a session** | Copy a conversation from an older message, even while the agent works. |
 | **Bots and automations** | Chat with local bots and schedule recurring Devin tasks through the v3 API. |
@@ -115,24 +113,24 @@ An editor, a terminal, search, Git changes and a browser open beside the chat.
 
 ## Install
 
-Get the newest version from [Releases](https://github.com/HaydernCenterpoint/Revin/releases/latest).
+Get the newest version from [Releases](https://github.com/HaydernCenterpoint/SuperRevin/releases/latest).
 
 | System | File | How to start |
 | --- | --- | --- |
-| **Windows** x64 | `RevinSetup.exe` | Run it and choose **Install**. |
-| **Windows** ARM64 | `RevinSetup-arm64.exe` | Run it and choose **Install**. |
-| **Windows**, no setup | `Revin-Windows-x64.zip` or `-arm64.zip` | Extract it and run `Revin.exe`. |
-| **macOS**, Apple Silicon | `Revin-macOS-arm64.dmg` or `.zip` | Open it and drag Revin to Applications. |
-| **macOS**, Intel | `Revin-macOS-x64.dmg` or `.zip` | Open it and drag Revin to Applications. |
-| **Ubuntu and Debian** x64 | `Revin-Linux.deb` | `sudo apt install ./Revin-Linux.deb` |
-| **Other Linux** x64 | `Revin-Linux.tar.gz` | Extract it and run `./revin`. Needs glibc 2.35 or newer. |
+| **Windows** x64 | `SuperRevinSetup.exe` | Run it and choose **Install**. |
+| **Windows** ARM64 | `SuperRevinSetup-arm64.exe` | Run it and choose **Install**. |
+| **Windows**, no setup | `SuperRevin-Windows-x64.zip` or `-arm64.zip` | Extract it and run `SuperRevin.exe`. |
+| **macOS**, Apple Silicon | `SuperRevin-macOS-arm64.dmg` or `.zip` | Open it and drag SuperRevin to Applications. |
+| **macOS**, Intel | `SuperRevin-macOS-x64.dmg` or `.zip` | Open it and drag SuperRevin to Applications. |
+| **Ubuntu and Debian** x64 | `SuperRevin-Linux.deb` | `sudo apt install ./SuperRevin-Linux.deb` |
+| **Other Linux** x64 | `SuperRevin-Linux.tar.gz` | Extract it and run `./superrevin`. Needs glibc 2.35 or newer. |
 
 > [!IMPORTANT]
 > The Windows setup is signed with a self-made certificate, so SmartScreen warns about an unknown publisher. Choose **More info**, then **Run anyway**.
 >
-> Revin is not notarized by Apple. If macOS refuses to open it, go to **System Settings > Privacy & Security** and choose **Open Anyway**.
+> SuperRevin is not notarized by Apple. If macOS refuses to open it, go to **System Settings > Privacy & Security** and choose **Open Anyway**.
 
-**Updates.** On Windows, a Revin that you installed looks for a new version when it starts and shows a button to install it. It checks the download against its SHA-256 first. You can turn this off in **Settings > About**. On macOS and Linux, download the new file.
+**Updates.** On Windows, a SuperRevin that you installed looks for a new version when it starts and shows a button to install it. It checks the download against its SHA-256 first. You can turn this off in **Settings > About**. On macOS and Linux, download the new file.
 
 <details>
 <summary><strong>Build from source</strong></summary>
@@ -152,8 +150,8 @@ sudo apt install build-essential pkg-config libasound2-dev libssl-dev libgtk-3-d
 Clone the project and launch the app.
 
 ```sh
-git clone https://github.com/HaydernCenterpoint/Revin.git
-cd Revin
+git clone https://github.com/HaydernCenterpoint/SuperRevin.git
+cd SuperRevin
 cargo run --locked
 ```
 
@@ -174,17 +172,17 @@ the local Zig installation for GNU import libraries when available. Run
 ### With Devin
 
 - **Local** requires the `devin` CLI. Make it available on your `PATH` and sign
-  in through the CLI or choose **Log in** in Revin.
+  in through the CLI or choose **Log in** in SuperRevin.
 - **Cloud** requires a [personal access token](https://docs.devin.ai/api-reference/personal-access-tokens)
   beginning with `cog_`. Choose **Sign in to Cloud** on the welcome screen
   or select **Cloud** on Home. Paste the token and
   choose **Sign in**. **Remember me** saves it in the system keychain after
   verification. **Log out** removes the saved token.
-  You can also set `DEVIN_PAT` before launching Revin. It takes precedence
+  You can also set `DEVIN_PAT` before launching SuperRevin. It takes precedence
   over the saved token and is used only for that process.
-  Set `DEVIN_ORG_ID` to select a specific organization. By default Revin uses
+  Set `DEVIN_ORG_ID` to select a specific organization. By default SuperRevin uses
   the sessions organization reported by `GET /v3/self`.
-  Revin uses [ACP v2](https://docs.devin.ai/api-reference/acp) for cloud chat
+  SuperRevin uses [ACP v2](https://docs.devin.ai/api-reference/acp) for cloud chat
   and the public v3 API for sessions and automations.
 
 On **Home**, choose **Local** or **Cloud**, select your project and describe
@@ -216,9 +214,9 @@ an `mcpServers` object.
 
 ### From your phone
 
-This is experimental. It uses Devin's [Local Hands](https://docs.devin.ai/work-with-devin/local-hands), so it needs a Devin account, and Revin has to stay open.
+This is experimental. It uses Devin's [Local Hands](https://docs.devin.ai/work-with-devin/local-hands), so it needs a Devin account, and SuperRevin has to stay open.
 
-1. In Revin, turn on **Settings → Phone**.
+1. In SuperRevin, turn on **Settings → Phone**.
 2. In the Devin app on your phone, start a Cloud session and write
    `Connect to my computer and run revin-remote`.
 3. Ask for what you want, such as "start a session in my-app and fix the login".
@@ -242,7 +240,7 @@ scheduler and can use the helper's quota.
 Under **Leadership > Edit > Models**, enable **Separate Git worktrees** for
 clean repositories with a commit. Each helper gets a detached checkout.
 Review and integrate the changes into the original project yourself before
-choosing **Confirm integrated**. Revin doesn't merge or remove these trees.
+choosing **Confirm integrated**. SuperRevin doesn't merge or remove these trees.
 The optional **Run Rust tests in worktrees** runs `cargo test --locked --offline`
 in that checkout. Enable it only for trusted code: Cargo's offline flag does
 not sandbox build scripts or tests. During Focus mode, recheck after returning.
@@ -255,15 +253,15 @@ no observed local activity for ten minutes, not that a process was killed.
 ### Working without interruptions
 
 Under **App Settings > General > Notifications**, choose **Games & fullscreen**
-(Windows default), **Background** (whenever you leave Revin), or **Off**.
-Automatic focus ends when you switch back to Revin, not when a game changes
-screens. Use **Background** for windowed games that Revin doesn't recognize.
+(Windows default), **Background** (whenever you leave SuperRevin), or **Off**.
+Automatic focus ends when you switch back to SuperRevin, not when a game changes
+screens. Use **Background** for windowed games that SuperRevin doesn't recognize.
 
 Other sessions keep running while a request waits for your approval. Computer
 Use is unavailable during focus; a blocked desktop action may need a retry.
 When you return, **Review** opens the pending leader or Inbox. **Dismiss**
 clears only the recap. **Stay quiet** keeps focus on until you choose **End focus**.
-Revin doesn't control notifications from other programs.
+SuperRevin doesn't control notifications from other programs.
 
 ### Continuing a task
 
@@ -274,15 +272,15 @@ Choose **Send next** to resume it.
 <details>
 <summary><strong>Local history and recovery</strong></summary>
 
-Revin stores prompts, folder paths, timestamps, completion status and
+SuperRevin stores prompts, folder paths, timestamps, completion status and
 Devin session IDs in a local plaintext file. It uses the session ID to reload
 the conversation from Devin. Drafts stay on your computer until you send them.
 
 | System | Local history |
 | --- | --- |
-| Windows | `%LOCALAPPDATA%\Revin\sessions.json` |
-| macOS | `~/Library/Application Support/Revin/sessions.json` |
-| Linux | `$XDG_DATA_HOME/Revin/sessions.json` (defaults to `~/.local/share/Revin/sessions.json`) |
+| Windows | `%LOCALAPPDATA%\SuperRevin\sessions.json` |
+| macOS | `~/Library/Application Support/SuperRevin/sessions.json` |
+| Linux | `$XDG_DATA_HOME/SuperRevin/sessions.json` (defaults to `~/.local/share/SuperRevin/sessions.json`) |
 
 The app was called Devin Rust before. An existing `DevinRust` folder in the same place stays in use.
 
@@ -339,18 +337,18 @@ then run `cargo test --locked aicore_tests -- --ignored`.
 Developed by [HaydernCenterpoint](https://github.com/HaydernCenterpoint) and
 [cmdr-chara](https://github.com/cmdr-chara).
 
-Revin is an unofficial desktop client for Devin. The project is not affiliated with Cognition.
+SuperRevin is an unofficial desktop client for Devin. The project is not affiliated with Cognition.
 
 File, folder and language icons come from [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) (MIT).
 Program logos come from [Simple Icons](https://simpleicons.org) (CC0) and flags from [circle-flags](https://github.com/HatScripts/circle-flags) (MIT). The logos belong to their owners.
 
 Controls and tool calls use the Tonal 24px Collection, derived from Hugeicons Stroke Rounded
-([MIT](assets/TONAL-LICENSE)), with layered animations drawn by Revin.
+([MIT](assets/TONAL-LICENSE)), with layered animations drawn by SuperRevin.
 
 The music of the demo is played with recorded instruments from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0).
 
 Diagrams are drawn with [mermaid-rs-renderer](https://github.com/1jehuang/mermaid-rs-renderer) (MIT).
 
-Many of the otters' games are inspired by [Clawd 400](https://github.com/khiqwq/clawd-400) by khiqwq. The drawings are Revin's own.
+Many of the otters' games are inspired by [Clawd 400](https://github.com/khiqwq/clawd-400) by khiqwq. The drawings are SuperRevin's own.
 
 Computer Use on Windows is built on [Freefall](https://github.com/walidboulanouar/freefall) (MIT, Copyright (c) 2026 Freefall contributors).

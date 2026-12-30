@@ -133,9 +133,9 @@ impl App {
         let left = content.max(menu.right() + 6.);
         if content > menu.right() {
             p.vline(content, bar.y_range(), Stroke::new(1., theme::border_subtle()));
-            if content - menu.right() > 108. {
-                art::revin_logo_sized(&p, pos2(content - 83., y), 19., theme::primary());
-                p.text(pos2(content - 67., y), Align2::LEFT_CENTER, "Revin", semi(15.), theme::fg());
+            if content - menu.right() > 128. {
+                art::revin_logo_sized(&p, pos2(content - 113., y), 19., theme::primary());
+                p.text(pos2(content - 97., y), Align2::LEFT_CENTER, "SuperRevin", semi(15.), theme::fg());
             }
         }
         self.history_buttons(ui, pos2(left + 34., y), "history");

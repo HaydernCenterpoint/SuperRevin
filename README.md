@@ -1,7 +1,9 @@
 <div align="center">
   <img src="./assets/readme-logo.png" width="96" alt="Revin logo">
-  <h1>Revin</h1>
-  <p><strong>It's Devin, but in Rust.</strong></p>
+  <h1>SuperRevin</h1>
+  <p><strong>Windows team edition.</strong> Install SuperRevinSetup.exe from your team.
+  This branch keeps a separate local profile and does not install public Revin updates.
+  The upstream download links below are for public Revin only.</p>
   <p>A fast, native desktop app for your coding agents.<br>
   Run Devin on your computer or in the cloud, or bring your own model.</p>
   <p>

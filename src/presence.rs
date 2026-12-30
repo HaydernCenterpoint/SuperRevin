@@ -122,7 +122,7 @@ fn activity(settings: &Settings, now: &Now, started: i64, art: &HashSet<String>)
     };
     out["assets"] = json!({
         "large_image": picture(otter),
-        "large_text": "Revin",
+        "large_text": "SuperRevin",
         "small_image": picture(LOGO),
         "small_text": now.status,
     });
@@ -511,7 +511,7 @@ fn preview(ui: &mut Ui, settings: &Settings, now: &Now) {
     mascot::stamp(ui, tile, now.mood);
     let x = tile.right() + 12.;
     let width = r.right() - x - 12.;
-    text_fit_font(ui, pos2(x, tile.top()), "Revin", semi(14.), white, width);
+    text_fit_font(ui, pos2(x, tile.top()), "SuperRevin", semi(14.), white, width);
     let mut y = tile.top() + 19.;
     for template in [&settings.first, &settings.second] {
         let text = fill(template, now);

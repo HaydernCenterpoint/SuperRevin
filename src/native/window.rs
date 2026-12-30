@@ -71,7 +71,7 @@ pub(crate) fn run() {
             };
             let (wake, repaints) = async_channel::bounded(1);
             let create = gpui_kit::open_window(options, cx, |window, cx| {
-                window.set_window_title("Revin");
+                window.set_window_title("SuperRevin");
                 let ctx = ui::Context::new(Some(wake));
                 let (tx, rx) = mpsc::channel();
                 let output = Output {

@@ -37,7 +37,7 @@ impl App {
         let asking: Vec<_> = chats().filter(|chat| !chat.permissions.is_empty()).collect();
         let working: Vec<_> = chats().filter(|chat| chat.waiting && chat.permissions.is_empty()).collect();
         let (mood, tip) = match (asking.len(), working.len()) {
-            (0, 0) => (0, "Revin is on guard".to_owned()),
+            (0, 0) => (0, "SuperRevin is on guard".to_owned()),
             (0, 1) => (1, format!("Working: {}", short(&working[0].title, 60))),
             (0, n) => (1, format!("{n} agents are working")),
             (1, _) => (2, format!("Needs you: {}", short(&asking[0].title, 60))),
@@ -246,11 +246,11 @@ mod win {
             if !sessions.is_empty() {
                 AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
             }
-            for (id, name) in [(OPEN, "Open Revin"), (NEW, "New session")] {
+            for (id, name) in [(OPEN, "Open SuperRevin"), (NEW, "New session")] {
                 AppendMenuW(menu, MF_STRING, id, wide(name).as_ptr());
             }
             AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
-            AppendMenuW(menu, MF_STRING, QUIT, wide("Quit Revin").as_ptr());
+            AppendMenuW(menu, MF_STRING, QUIT, wide("Quit SuperRevin").as_ptr());
             SetMenuDefaultItem(menu, OPEN as u32, 0);
             let mut at = POINT { x: 0, y: 0 };
             GetCursorPos(&mut at);
@@ -318,7 +318,7 @@ mod win {
     }
 
     fn run(state: Arc<Mutex<State>>, place: &AtomicIsize, tx: Sender<Event>, ctx: Context) {
-        let class = wide("RevinTray");
+        let class = wide("SuperRevinTray");
         unsafe {
             let module = GetModuleHandleW(std::ptr::null());
             let mut kind: WNDCLASSW = std::mem::zeroed();
@@ -333,7 +333,7 @@ mod win {
             }
             let icons = (0..3).map(|mood| std::array::from_fn(|frame| picture(mood, frame))).collect();
             let restarted = RegisterWindowMessageW(wide("TaskbarCreated").as_ptr());
-            state.lock().unwrap().tip = "Revin".into();
+            state.lock().unwrap().tip = "SuperRevin".into();
             HOST.set(Some(Host { state, tx, ctx, icons, frame: 0, mood: 0, restarted }));
             HOST.with_borrow(|h| h.as_ref().map(|h| h.tell(host, NIM_ADD)));
             place.store(host as isize, Ordering::Release);

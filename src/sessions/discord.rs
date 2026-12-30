@@ -798,7 +798,7 @@ pub(crate) type SecretDone = (String, Result<Option<String>, &'static str>);
 impl Secret {
     /// Returns the leader with its token, or a warning.
     pub(crate) async fn run(self, cx: &mut gpui_kit::AsyncApp) -> SecretDone {
-        let place = |leader: &str| format!("revin.discord.{leader}");
+        let place = |leader: &str| format!("superrevin.discord.{leader}");
         match self {
             Self::Read(leader) => {
                 let entry = cx.update(|cx| cx.read_credentials(&place(&leader))).await.ok().flatten();

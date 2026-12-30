@@ -303,7 +303,7 @@ impl App {
                     }
                     None => {
                         art::revin_logo_sized(ui.painter(), at, 22., theme::fg());
-                        "Revin"
+                        "SuperRevin"
                     }
                 };
                 centered_label(ui, head.left_center() + vec2(42., 0.), name, semi(13.5), theme::fg(), width - 50.);

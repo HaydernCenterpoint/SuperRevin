@@ -1764,7 +1764,7 @@ impl App {
             // Centered clean empty state matching Devin IDE: [logo] Devin Local / Describe your task to Devin.
             let empty_r = Rect::from_min_max(body.min, pos2(body.right(), comp_r.top() - 8.));
             let ec = empty_r.center();
-            let name = guest::word("Devin", "Revin");
+            let name = guest::word("Devin", "SuperRevin");
             let w_devin = text_width(ui, name, semi(20.));
             let w_mode = text_width(ui, target_word, FontId::proportional(20.));
             let total_w = 26. + w_devin + 6. + w_mode;

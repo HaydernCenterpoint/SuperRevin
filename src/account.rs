@@ -411,7 +411,7 @@ impl App {
             p.vline(pane.right(), pane.y_range(), Stroke::new(1., theme::border()));
             let start = pos2(pane.left() + pane.width() * 0.13, center - 134.);
             art::revin_logo_sized(&p, start + vec2(27., 0.), 54., theme::primary());
-            p.text(start + vec2(70., 0.), Align2::LEFT_CENTER, "Revin", semi(38.), ink);
+            p.text(start + vec2(70., 0.), Align2::LEFT_CENTER, "SuperRevin", semi(38.), ink);
             p.text(start + vec2(0., 66.), Align2::LEFT_CENTER, "One workspace for your agents.", semi(20.), theme::fg2());
             art::switchyard(ui, rect(pos2(pane.left(), center + 6.), pane.width(), 218.), "welcome_tracks");
         } else {
@@ -420,7 +420,7 @@ impl App {
         let store = &self.desktop.agent_store;
         let switching = store.chooser;
         let origin = pos2(cx - width / 2., center - 132.);
-        let heading = if switching { "Choose a workspace" } else { "Welcome to Revin" };
+        let heading = if switching { "Choose a workspace" } else { "Welcome to SuperRevin" };
         p.text(origin, Align2::LEFT_CENTER, heading, semi(26.), ink);
         p.text(origin + vec2(0., 32.), Align2::LEFT_CENTER, "Choose what runs your new chats.", FontId::proportional(14.), theme::fg2());
         let top = origin + vec2(0., 64.);
@@ -428,7 +428,7 @@ impl App {
             let codex = id == "codex-acp";
             let ready = self.source_agent(id).is_ok();
             let label = if !ready { "Preparing your agent" } else if codex { "Continue in your browser" } else { "Connecting to Grok" };
-            let detail = if ready { "Revin will open your workspace automatically." } else { "Installing the agent for this workspace." };
+            let detail = if ready { "SuperRevin will open your workspace automatically." } else { "Installing the agent for this workspace." };
             let r = rect(top, width, 82.);
             p.rect_filled(r, 12, theme::surface());
             model_picker::paint_brand(ui, r.left_center() + vec2(28., 0.), 24., if codex { "chatgpt" } else { "grok" });
@@ -646,7 +646,7 @@ impl App {
                     }
                     let group = match tab {
                         SettingsTab::Account => "You",
-                        SettingsTab::Appearance => "Revin",
+                        SettingsTab::Appearance => "SuperRevin",
                         SettingsTab::Connections => "Connected",
                         SettingsTab::Organization => "Devin Cloud",
                         SettingsTab::Analytics if guest::on() => "Under the hood",
@@ -1337,7 +1337,7 @@ impl App {
     fn settings_about(&mut self, ui: &mut Ui) {
         let desktop = platform::devin_desktop_app();
         let guest = self.guest();
-        section(ui, "Revin", |ui| {
+        section(ui, "SuperRevin", |ui| {
             settings_ui::fact(ui, "Version", env!("CARGO_PKG_VERSION"), None);
             if !guest {
                 settings_ui::fact(ui, "Devin agent", &agent::devin_binary().display().to_string(), None);

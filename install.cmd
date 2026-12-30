@@ -18,7 +18,7 @@ if /i not "%toolchain%"=="gnu" if /i not "%toolchain%"=="msvc" (
 )
 
 set "source=%~dp0target\%toolchain%\release"
-set "destination=%LOCALAPPDATA%\Programs\Revin"
+set "destination=%LOCALAPPDATA%\Programs\SuperRevin"
 if not exist "%source%\revin.exe" goto missing
 if /i "%toolchain%"=="gnu" if not exist "%source%\WebView2Loader.dll" (
     echo Missing WebView2Loader.dll. Extract the entire Windows archive or rebuild with build.cmd. 1>&2
@@ -36,21 +36,21 @@ if /i "%toolchain%"=="gnu" (
     copy /y "%source%\WebView2Loader.dll" "%destination%\" >nul || exit /b 1
 )
 copy /y "%~dp0assets\models\LICENSE" "%destination%\LICENSE-models.txt" >nul || exit /b 1
-copy /y "%source%\revin.exe" "%destination%\Revin.exe" >nul || exit /b 1
+copy /y "%source%\revin.exe" "%destination%\SuperRevin.exe" >nul || exit /b 1
 
 rem Use the Windows shell to create a current-user Start menu shortcut.
 powershell.exe -NoProfile -NonInteractive -Command ^
     "$ErrorActionPreference = 'Stop';" ^
     "$menu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs';" ^
-    "$link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $menu 'Revin.lnk'));" ^
-    "$link.TargetPath = Join-Path $env:destination 'Revin.exe';" ^
+    "$link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $menu 'SuperRevin.lnk'));" ^
+    "$link.TargetPath = Join-Path $env:destination 'SuperRevin.exe';" ^
     "$link.WorkingDirectory = $env:destination;" ^
-    "$link.Description = 'Revin desktop application';" ^
+    "$link.Description = 'SuperRevin desktop application';" ^
     "$link.Save();" ^
     "Remove-Item -LiteralPath (Join-Path $menu 'Devin Rust.lnk') -ErrorAction SilentlyContinue;" ^
     "exit 0"
 if errorlevel 1 exit /b 1
-echo Installed Revin to "%destination%"
+echo Installed SuperRevin to "%destination%"
 exit /b 0
 
 :missing

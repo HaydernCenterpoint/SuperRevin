@@ -3,7 +3,7 @@ use super::*;
 use cloud::api::VerifiedPat;
 
 // GPUI indexes credentials by server. Only use Revin's own entry.
-const KEYCHAIN: &str = "revin.devin-cloud";
+const KEYCHAIN: &str = "superrevin.devin-cloud";
 const ACCOUNT: &str = "personal-access-token";
 
 pub(crate) enum CloudLogin {

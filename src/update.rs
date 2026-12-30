@@ -8,9 +8,11 @@ use std::{
     sync::mpsc::{self, Receiver, Sender},
 };
 
+// SuperRevin is distributed separately. Never offer the public installer in this build.
+const TEAM_BUILD: bool = true;
 const LATEST: &str = "https://api.github.com/repos/HaydernCenterpoint/Revin/releases/latest";
 pub const PAGE: &str = "https://github.com/HaydernCenterpoint/Revin/releases/latest";
-const ASSET: &str = if cfg!(target_arch = "aarch64") { "RevinSetup-arm64.exe" } else { "RevinSetup.exe" };
+const ASSET: &str = if cfg!(target_arch = "aarch64") { "SuperRevinSetup-arm64.exe" } else { "SuperRevinSetup.exe" };
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Release {
@@ -173,6 +175,7 @@ fn download(release: &Release, dir: &Path, report: impl Fn(f32)) -> Result<PathB
 
 impl App {
     pub(super) fn check_updates(&mut self) {
+        if TEAM_BUILD { return; }
         let updates = &mut self.updates;
         if updates.checking || updates.progress.is_some() {
             return;
@@ -264,6 +267,10 @@ impl App {
     }
 
     pub(super) fn update_settings(&mut self, ui: &mut Ui) {
+        if TEAM_BUILD {
+            ui.label("SuperRevin updates are distributed by your team. Public Revin updates are disabled.");
+            return;
+        }
         let status = if self.updates.checking {
             "Checking for updates".into()
         } else if !self.updates.error.is_empty() {

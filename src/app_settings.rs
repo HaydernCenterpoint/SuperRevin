@@ -136,7 +136,7 @@ impl App {
         );
         if changed {
             if p.system_alerts && !self.desktop.focus.quiet {
-                platform::notify("Revin", "Notifications are on.", p.alert_sound);
+                platform::notify("SuperRevin", "Notifications are on.", p.alert_sound);
             }
             self.save_prefs();
         }

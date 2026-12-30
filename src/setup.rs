@@ -1,4 +1,4 @@
-//! Revin's own installer screen and uninstaller for Windows. `RevinSetup.exe` unpacks the app and
+//! SuperRevin's own installer screen and uninstaller for Windows. `SuperRevinSetup.exe` unpacks the app and
 //! starts it with `--setup`; an update adds `--update`, which installs without asking.
 use super::*;
 use std::{
@@ -19,13 +19,13 @@ pub struct Setup {
     launch: bool,
     since: Option<f64>,
     progress: Option<Arc<Mutex<Progress>>>,
-    /// The window can draw once more before it closes. Revin must open only once.
+    /// The window can draw once more before it closes. SuperRevin must open only once.
     finished: bool,
 }
 
 pub const SIZE: [f32; 2] = [720., 440.];
 const FILES: [&str; 10] = [
-    "Revin.exe",
+    "SuperRevin.exe",
     "WebView2Loader.dll",
     "LICENSE-models.txt",
     "LICENSE-freefall.txt",
@@ -36,7 +36,7 @@ const FILES: [&str; 10] = [
     "Geist-OFL.txt",
     "GeistMono-OFL.txt",
 ];
-const UNINSTALL: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Revin";
+const UNINSTALL: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\SuperRevin";
 
 pub fn requested() -> bool {
     cfg!(windows) && env::args().any(|a| a == "--setup")
@@ -54,7 +54,7 @@ pub fn from_args() -> Option<Setup> {
 }
 
 pub fn install_dir() -> PathBuf {
-    platform::data_dir().join("Programs").join("Revin")
+    platform::data_dir().join("Programs").join("SuperRevin")
 }
 
 /// Whether this copy was installed, and so can be replaced by an update.
@@ -118,9 +118,9 @@ fn shortcuts(exe: &Path, desktop: bool, menu: Option<&Path>) -> Result<(), Strin
         $menu=if($env:REVIN_MENU){$env:REVIN_MENU}else{[Environment]::GetFolderPath('Programs')};$to=@($menu);\
         if($env:REVIN_DESKTOP){$to+=[Environment]::GetFolderPath('Desktop')};\
         foreach($d in $to){\
-        $l=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $d 'Revin.lnk'));\
+        $l=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $d 'SuperRevin.lnk'));\
         $l.TargetPath=$env:REVIN_EXE;$l.WorkingDirectory=$env:USERPROFILE;\
-        $l.Description='Revin';$l.Save()};\
+        $l.Description='SuperRevin';$l.Save()};\
         Remove-Item -LiteralPath (Join-Path $menu 'Devin Rust.lnk') -ErrorAction SilentlyContinue;\
         exit 0";
     let mut cmd = std::process::Command::new("powershell");
@@ -145,9 +145,9 @@ fn install(desktop: bool, update: bool, report: impl Fn(f32, &'static str)) -> R
     let source = source.parent().ok_or("No setup folder")?;
     let target = install_dir();
     if source == target {
-        return Err("Revin is already running from its install folder.".into());
+        return Err("SuperRevin is already running from its install folder.".into());
     }
-    report(0.08, "Copying Revin");
+    report(0.08, "Copying SuperRevin");
     fs::create_dir_all(&target).map_err(|e| format!("Could not create the folder: {e}"))?;
     for (i, name) in FILES.iter().enumerate().rev() {
         let from = source.join(name);
@@ -155,7 +155,7 @@ fn install(desktop: bool, update: bool, report: impl Fn(f32, &'static str)) -> R
         if from.is_file() {
             place(&from, &target.join(name)).map_err(|e| format!("Could not copy {name}: {e}"))?;
         }
-        report(0.6 - 0.5 * i as f32 / (FILES.len() - 1) as f32, "Copying Revin");
+        report(0.6 - 0.5 * i as f32 / (FILES.len() - 1) as f32, "Copying SuperRevin");
     }
     let exe = target.join(FILES[0]);
     if !update {
@@ -167,7 +167,7 @@ fn install(desktop: bool, update: bool, report: impl Fn(f32, &'static str)) -> R
     let folder = target.to_string_lossy().into_owned();
     let remove = format!("\"{path}\" --uninstall");
     for (name, value) in [
-        ("DisplayName", "Revin"),
+        ("DisplayName", "SuperRevin"),
         ("DisplayVersion", env!("CARGO_PKG_VERSION")),
         ("Publisher", "HaydernCenterpoint"),
         ("DisplayIcon", &path),
@@ -187,11 +187,11 @@ fn install(desktop: bool, update: bool, report: impl Fn(f32, &'static str)) -> R
     Ok(())
 }
 
-/// `Revin.exe --uninstall`, from Windows Settings. Sessions and preferences stay.
+/// `SuperRevin.exe --uninstall`, from Windows Settings. Sessions and preferences stay.
 pub fn uninstall() {
     let sure = rfd::MessageDialog::new()
-        .set_title("Uninstall Revin")
-        .set_description("Remove Revin from this computer? Your sessions and settings are kept.")
+        .set_title("Uninstall SuperRevin")
+        .set_description("Remove SuperRevin from this computer? Your sessions and settings are kept.")
         .set_buttons(rfd::MessageButtons::YesNo)
         .show();
     if sure != rfd::MessageDialogResult::Yes {
@@ -201,11 +201,11 @@ pub fn uninstall() {
     {
         use std::os::windows::process::CommandExt;
         const LINKS: &str = "foreach($f in 'Programs','Desktop'){\
-            Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath($f)) 'Revin.lnk') \
+            Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath($f)) 'SuperRevin.lnk') \
             -ErrorAction SilentlyContinue}";
         let _ = run("powershell", &["-NoProfile", "-NonInteractive", "-Command", LINKS]);
         let _ = run("reg", &["delete", UNINSTALL, "/f"]);
-        let _ = run("reg", &["delete", r"HKCU\Software\Classes\revin", "/f"]);
+        let _ = run("reg", &["delete", r"HKCU\Software\Classes\superrevin", "/f"]);
         // This program is still running, so a helper removes it a moment later. `rmdir` only
         // removes the folder when nothing else is in it.
         let dir = install_dir();
@@ -248,14 +248,14 @@ impl App {
             let exe = install_dir().join(FILES[0]);
             let home = platform::home();
             if let Err(e) = std::process::Command::new(exe).current_dir(home).spawn() {
-                self.notice = format!("Could not start Revin: {e}");
+                self.notice = format!("Could not start SuperRevin: {e}");
                 return;
             }
         }
         self.ctx.send_viewport_cmd(ViewportCommand::Close);
     }
 
-    /// Fills the window while Revin is being installed.
+    /// Fills the window while SuperRevin is being installed.
     pub(super) fn setup_screen(&mut self, ui: &mut Ui) {
         let area = ui.max_rect();
         let now = ui.input(|i| i.time);
@@ -300,12 +300,12 @@ impl App {
         };
         let version = env!("CARGO_PKG_VERSION");
         let (title, detail) = match &state {
-            Some((_, _, Some(Ok(())))) => ("Revin is ready".to_owned(), format!("Version {version} is installed.")),
+            Some((_, _, Some(Ok(())))) => ("SuperRevin is ready".to_owned(), format!("Version {version} is installed.")),
             Some((_, _, Some(Err(e)))) => ("Setup stopped".to_owned(), e.clone()),
             Some((_, step, None)) => {
-                (if update { "Updating Revin" } else { "Installing Revin" }.to_owned(), (*step).to_owned())
+                (if update { "Updating SuperRevin" } else { "Installing SuperRevin" }.to_owned(), (*step).to_owned())
             }
-            None => ("Install Revin".to_owned(), "Your coding agents in one fast app.".to_owned()),
+            None => ("Install SuperRevin".to_owned(), "Your coding agents in one fast app.".to_owned()),
         };
         line(152., &title, semi(26.), theme::fg());
         line(182., &detail, FontId::proportional(13.5), theme::fg2());
@@ -317,7 +317,7 @@ impl App {
             None => {
                 for (i, (label, on)) in [
                     ("Add a desktop icon", &mut setup.desktop_icon),
-                    ("Open Revin when done", &mut setup.launch),
+                    ("Open SuperRevin when done", &mut setup.launch),
                 ]
                 .into_iter()
                 .enumerate()
@@ -349,7 +349,7 @@ impl App {
             Some((_, _, Some(Ok(())))) => {
                 if update {
                     finish = Some(true);
-                } else if primary(ui, button, if setup.launch { "Open Revin" } else { "Finish" }) {
+                } else if primary(ui, button, if setup.launch { "Open SuperRevin" } else { "Finish" }) {
                     finish = Some(setup.launch);
                 }
             }
@@ -390,7 +390,7 @@ mod tests {
         let exe = env::current_exe().unwrap();
         let old = menu.path().join("Devin Rust.lnk");
         shortcuts(&exe, false, Some(menu.path())).unwrap();
-        assert!(menu.path().join("Revin.lnk").is_file());
+        assert!(menu.path().join("SuperRevin.lnk").is_file());
         fs::write(&old, "").unwrap();
         shortcuts(&exe, false, Some(menu.path())).unwrap();
         assert!(!old.exists());
@@ -400,7 +400,7 @@ mod tests {
     #[test]
     fn files_are_replaced_without_leaving_copies() {
         let dir = tempfile::tempdir().unwrap();
-        let (from, to) = (dir.path().join("a"), dir.path().join("Revin.exe"));
+        let (from, to) = (dir.path().join("a"), dir.path().join("SuperRevin.exe"));
         for text in ["one", "two"] {
             fs::write(&from, text).unwrap();
             place(&from, &to).unwrap();

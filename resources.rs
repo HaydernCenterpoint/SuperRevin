@@ -24,7 +24,7 @@ BEGIN
       VALUE "FileDescription", "{about}\0"
       VALUE "FileVersion", "{version}\0"
       VALUE "OriginalFilename", "{file}\0"
-      VALUE "ProductName", "Revin\0"
+      VALUE "ProductName", "SuperRevin\0"
       VALUE "ProductVersion", "{version}\0"
     END
   END

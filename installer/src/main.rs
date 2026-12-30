@@ -1,4 +1,4 @@
-//! The single file people download. It unpacks Revin to a temporary folder and starts Revin's own
+//! The single file people download. It unpacks SuperRevin to a temporary folder and starts SuperRevin's own
 //! setup screen from there. The payload sits at the end of this program:
 //! gzip data, its length as eight bytes, then `MAGIC`. A signature may follow it.
 #![windows_subsystem = "windows"]
@@ -16,7 +16,7 @@ fn bad(text: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, text)
 }
 
-/// `RevinSetup.exe --pack <output> <file>...` builds the download.
+/// `SuperRevinSetup.exe --pack <output> <file>...` builds the download.
 fn pack(output: &Path, files: &[PathBuf]) -> io::Result<()> {
     let mut data = GzEncoder::new(Vec::new(), Compression::best());
     data.write_all(&(files.len() as u32).to_le_bytes())?;
@@ -101,11 +101,11 @@ fn main() {
         }
         return;
     }
-    let folder = env::temp_dir().join(format!("RevinSetup-{}", std::process::id()));
+    let folder = env::temp_dir().join(format!("SuperRevinSetup-{}", std::process::id()));
     let result = fs::create_dir(&folder)
         .and_then(|_| unpack(&env::current_exe()?, &folder))
         .and_then(|_| {
-            Command::new(folder.join("Revin.exe"))
+            Command::new(folder.join("SuperRevin.exe"))
                 .arg("--setup")
                 .args(&args)
                 .current_dir(env::temp_dir())
@@ -113,7 +113,7 @@ fn main() {
         });
     let _ = fs::remove_dir_all(&folder);
     if let Err(e) = result {
-        message(&format!("Revin could not be set up.\n\n{e}"));
+        message(&format!("SuperRevin could not be set up.\n\n{e}"));
         std::process::exit(1);
     }
 }
@@ -125,7 +125,7 @@ fn message(text: &str) {
         fn MessageBoxW(hwnd: isize, text: *const u16, title: *const u16, kind: u32) -> i32;
     }
     let wide = |s: &str| s.encode_utf16().chain([0]).collect::<Vec<u16>>();
-    let (text, title) = (wide(text), wide("Revin Setup"));
+    let (text, title) = (wide(text), wide("SuperRevin Setup"));
     // SAFETY: both strings end in a zero and outlive the call.
     unsafe { MessageBoxW(0, text.as_ptr(), title.as_ptr(), 0x10) };
 }

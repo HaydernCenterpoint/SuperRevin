@@ -97,12 +97,9 @@ pub fn config_dir() -> PathBuf {
     }
 }
 
-/// Where Revin keeps its data. The app was called Devin Rust before, and that folder stays in use
-/// when it exists: Git worktrees inside it record absolute paths, so moving it would break them.
+/// Do not migrate public Revin workspaces into the team edition.
 pub fn app_dir() -> PathBuf {
-    let old = data_dir().join("DevinRust");
-    let new = data_dir().join("Revin");
-    if old.is_dir() && !new.is_dir() { old } else { new }
+    data_dir().join("SuperRevin")
 }
 
 /// Whether an agent runs more than its MCP servers, such as a build or a web server that it started.
@@ -469,7 +466,7 @@ if ([Threading.EventWaitHandle]::TryOpenExisting($env:REVIN_FOCUS,[ref]$event)) 
         if !sound {
             cmd.args(["-h", "boolean:suppress-sound:true"]);
         }
-        cmd.args(["-a", "Revin", "--", title, body]);
+        cmd.args(["-a", "SuperRevin", "--", title, body]);
         cmd
     };
     background(&mut cmd)

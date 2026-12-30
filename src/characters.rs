@@ -1,5 +1,5 @@
 //! The library of characters for leaders. The same list is on the web page in `site`, where a button
-//! opens Revin with `revin://character/<id>`. Only ids of this list are taken from a link.
+//! opens Revin with `superrevin://character/<id>`. Only ids of this list are taken from a link.
 use super::*;
 use mascot::FaceMood;
 use serde::Deserialize;
@@ -12,7 +12,7 @@ use std::sync::{LazyLock, Mutex, RwLock};
 pub struct Character {
     pub id: String,
     pub name: String,
-    /// The book, or "Revin" for our own.
+    /// The book, or "SuperRevin" for our own.
     pub from: String,
     pub kind: String,
     pub short: String,
@@ -260,7 +260,7 @@ impl Library {
 
 /// The syntactically valid id a link asks for.
 fn link_id(link: &str) -> Option<&str> {
-    let id = link.trim().strip_prefix("revin://character/")?.trim_end_matches('/');
+    let id = link.trim().strip_prefix("superrevin://character/")?.trim_end_matches('/');
     ((3..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')).then_some(id)
 }
 
@@ -294,15 +294,15 @@ pub fn stay_open() {
     LazyLock::force(&LOCK);
 }
 
-/// Lets the browser open Revin for `revin://` links.
+/// Lets the browser open Revin for `superrevin://` links.
 #[cfg(windows)]
 pub fn register(exe: &str) -> Vec<Vec<String>> {
-    let root = r"HKCU\Software\Classes\revin";
+    let root = r"HKCU\Software\Classes\superrevin";
     let add = |key: String, rest: &[&str]| {
         ["add".to_owned(), key].into_iter().chain(rest.iter().map(|part| (*part).to_owned())).chain(["/f".to_owned()]).collect::<Vec<_>>()
     };
     vec![
-        add(root.into(), &["/ve", "/d", "URL:Revin"]),
+        add(root.into(), &["/ve", "/d", "URL:SuperRevin"]),
         add(root.into(), &["/v", "URL Protocol", "/d", ""]),
         add(format!(r"{root}\shell\open\command"), &["/ve", "/d", &format!("\"{exe}\" \"%1\"")]),
     ]
@@ -339,7 +339,7 @@ impl App {
         }
         self.ctx.data_mut(|data| data.insert_temp(key, now));
         let Ok(id) = fs::read_to_string(wish()) else { return };
-        if from_link(&format!("revin://character/{id}")).is_some() {
+        if from_link(&format!("superrevin://character/{id}")).is_some() {
             let _ = fs::remove_file(wish());
             if let Ok(mut asked) = LINK_FETCHES.lock() {
                 asked.retain(|asked| asked != &id);
@@ -596,8 +596,8 @@ mod tests {
 
     #[test]
     fn links_only_name_a_known_character() {
-        assert_eq!(from_link("revin://character/captain-nemo/").map(|c| c.name.as_str()), Some("Captain Nemo"));
-        for bad in ["revin://character/", "revin://character/../x", "revin://run/captain-nemo", "captain-nemo", "https://x/captain-nemo"] {
+        assert_eq!(from_link("superrevin://character/captain-nemo/").map(|c| c.name.as_str()), Some("Captain Nemo"));
+        for bad in ["superrevin://character/", "superrevin://character/../x", "superrevin://run/captain-nemo", "captain-nemo", "https://x/captain-nemo"] {
             assert!(from_link(bad).is_none(), "{bad}");
         }
     }
